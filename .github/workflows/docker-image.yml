@@ -29,8 +29,8 @@ jobs:
       - name: Build and Push Backend Image
         uses: docker/build-push-action@v6
         with:
-          context: ./bookapibackend
-          file: ./bookapibackend/backend.Dockerfile
+          context: ./Zapkart-Backend
+          file: ./Zapkart-Backend/backend.Dockerfile
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/zapkart-endreview-backend:latest
 
@@ -38,7 +38,7 @@ jobs:
       - name: Build and Push Frontend Image
         uses: docker/build-push-action@v6
         with:
-          context: ./bookapifrontend
-          file: ./bookapifrontend/frontend.Dockerfile
+          context: ./Zapkart
+          file: ./Zapkart/frontend.Dockerfile
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/zapkart-endreview-frontend:latest
